@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resizable Cube</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+
+    .inputs {
+      margin-bottom: 20px;
+    }
+
+    .inputs input {
+      width: 70px;
+      margin: 5px;
+      padding: 5px;
+    }
+
+    .scene {
+      width: 400px;
+      height: 400px;
+      perspective: 800px;
+    }
+
+    .cube {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(30deg);
+      margin: auto;
+    }
+
+    .cube-face {
+      position: absolute;
+      background: rgba(0, 150, 255, 0.7);
+      border: 1px solid #0077cc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="inputs">
+    Length: <input type="number" id="length" value="100">
+    Height: <input type="number" id="height" value="100">
+    Width: <input type="number" id="width" value="100">
+    <button onclick="resizeCube()">Apply</button>
+  </div>
+
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="cube-face" id="front"></div>
+      <div class="cube-face" id="back"></div>
+      <div class="cube-face" id="right"></div>
+      <div class="cube-face" id="left"></div>
+      <div class="cube-face" id="top"></div>
+      <div class="cube-face" id="bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    function resizeCube() {
+      const length = parseInt(document.getElementById('length').value);
+      const height = parseInt(document.getElementById('height').value);
+      const width = parseInt(document.getElementById('width').value);
+
+      const cube = document.getElementById('cube');
+
+      // adjust each face
+      const faces = {
+        front: document.getElementById('front'),
+        back: document.getElementById('back'),
+        right: document.getElementById('right'),
+        left: document.getElementById('left'),
+        top: document.getElementById('top'),
+        bottom: document.getElementById('bottom'),
+      };
+
+      // front and back
+      faces.front.style.width = length + 'px';
+      faces.front.style.height = height + 'px';
+      faces.front.style.transform = `translateZ(${width/2}px)`;
+      
+      faces.back.style.width = length + 'px';
+      faces.back.style.height = height + 'px';
+      faces.back.style.transform = `rotateY(180deg) translateZ(${width/2}px)`;
+
+      // right and left
+      faces.right.style.width = width + 'px';
+      faces.right.style.height = height + 'px';
+      faces.right.style.transform = `rotateY(90deg) translateZ(${length/2}px)`;
+
+      faces.left.style.width = width + 'px';
+      faces.left.style.height = height + 'px';
+      faces.left.style.transform = `rotateY(-90deg) translateZ(${length/2}px)`;
+
+      // top and bottom
+      faces.top.style.width = length + 'px';
+      faces.top.style.height = width + 'px';
+      faces.top.style.transform = `rotateX(90deg) translateZ(${height/2}px)`;
+
+      faces.bottom.style.width = length + 'px';
+      faces.bottom.style.height = width + 'px';
+      faces.bottom.style.transform = `rotateX(-90deg) translateZ(${height/2}px)`;
+
+      // set cube size
+      cube.style.width = length + 'px';
+      cube.style.height = height + 'px';
+    }
+
+    // initial
+    resizeCube();
+  </script>
+
+</body>
+</html>
